@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><title>DNS — Protocol Atlas</title>
+<style>
+  :root { --bg: #fff0f5; --surface: #ffffff; --text: #4a2c3a; --text-muted: #8b6b7d; --accent: #ff69b4; --accent-dark: #db2777; --accent-light: #fbcfe8; --border: #f9a8d4; --shadow: rgba(219, 39, 119, 0.1); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background-color: var(--bg); color: var(--text); line-height: 1.6; }
+  nav { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 100; border-bottom: 2px solid var(--accent-light); padding: 15px 20px; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+  nav a { color: var(--text-muted); text-decoration: none; font-weight: 600; padding: 8px 16px; border-radius: 20px; transition: 0.3s; }
+  nav a:hover, nav a.active { color: #fff; background: var(--accent); box-shadow: 0 4px 10px var(--shadow); }
+  .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+  h1 { font-size: 2.5em; margin-bottom: 20px; color: var(--accent-dark); border-bottom: 3px dashed var(--accent-light); padding-bottom: 15px; }
+  h2 { font-size: 1.5em; margin: 30px 0 15px; color: var(--accent); }
+  .content-box { background: var(--surface); border: 2px solid var(--accent-light); border-radius: 20px; padding: 30px; box-shadow: 0 10px 30px var(--shadow); margin-bottom: 30px; }
+  p { margin-bottom: 15px; color: var(--text-muted); }
+  ul { background: var(--bg); padding: 15px 15px 15px 35px; border-radius: 12px; margin-bottom: 20px; border: 1px solid var(--border); }
+  li { margin-bottom: 8px; }
+  code { background: var(--accent-light); color: var(--accent-dark); padding: 2px 6px; border-radius: 4px; font-weight: 600; }
+  a { color: var(--accent); text-decoration: none; font-weight: bold; }
+  a:hover { color: var(--accent-dark); }
+</style></head>
+<body>
+<nav>
+  <a href="index.html">🏠 Главная</a> <a href="osi.html">Модель OSI</a> <a href="http.html">HTTP</a> <a href="tcp.html">TCP</a> <a href="dns.html" class="active">DNS</a> <a href="flow.html">Разбор пакетов</a>
+</nav>
+<div class="container">
+  <h1>DNS (Domain Name System)</h1>
+  <div class="content-box">
+    <h2>Зачем нужен DNS?</h2>
+    <p>Люди запоминают слова (например, <code>yandex.ru</code>), а компьютеры общаются только с помощью числовых IP-адресов (например, <code>77.88.55.88</code>). DNS — это «телефонная книга» интернета, которая переводит имена в цифры.</p>
+    
+    <h2>Как происходит резолвинг (преобразование)?</h2>
+    <ul>
+      <li><strong>1.</strong> Ты вводишь адрес в браузере.</li>
+      <li><strong>2.</strong> Компьютер проверяет свой локальный кэш (может, ты уже заходил сюда недавно?).</li>
+      <li><strong>3.</strong> Если адреса нет, отправляется запрос к твоему провайдеру (DNS-серверу).</li>
+      <li><strong>4.</strong> Провайдер опрашивает корневые серверы, серверы зоны и т.д., пока не найдет нужный IP.</li>
+      <li><strong>5.</strong> IP-адрес возвращается браузеру, и тот устанавливает соединение (см. <a href="tcp.html">TCP</a>).</li>
+    </ul>
+
+    <h2>Типы записей DNS</h2>
+    <ul>
+      <li><strong>A (Address):</strong> Указывает на IPv4 адрес (самый частый тип).</li>
+      <li><strong>AAAA:</strong> Указывает на IPv6 адрес.</li>
+      <li><strong>CNAME (Canonical Name):</strong> Псевдоним, перенаправляющий на другое имя (например, www -> example.com).</li>
+      <li><strong>MX (Mail Exchanger):</strong> Указывает, какой сервер принимает почту для домена.</li>
+    </ul>
+
+    <h2>Безопасность: DNSSEC и DoH</h2>
+    <p>Классический DNS передает данные в открытом виде, что позволяет провайдерам видеть, какие сайты ты посещаешь, а злоумышленникам — подменять ответы.</p>
+    <ul>
+      <li><strong>DNSSEC:</strong> Добавляет криптографические подписи, чтобы ты точно знал, что ответ настоящий.</li>
+      <li><strong>DoH (DNS over HTTPS) / DoT:</strong> Шифруют сами DNS-запросы, чтобы их нельзя было прочитать по пути.</li>
+    </ul>
+  </div>
+</div>
+</body></html>
