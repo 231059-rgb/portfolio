@@ -24,13 +24,48 @@
   }
   .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
 
+  /* --- НАВИГАЦИЯ СВЕРХУ --- */
+  .top-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(42, 5, 12, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 20px;
+    flex-wrap: wrap;
+  }
+  .top-nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-family: system-ui, sans-serif;
+    font-size: 0.95em;
+    font-weight: 500;
+    padding: 8px 18px;
+    border-radius: 30px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    transition: 0.3s;
+    letter-spacing: 0.5px;
+  }
+  .top-nav a:hover {
+    background: var(--accent);
+    color: var(--bg);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  /* --- ГЛАВНЫЙ ЭКРАН --- */
   .hero {
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: center;
     gap: 40px;
     padding: 60px 24px;
-    min-height: 85vh;
+    min-height: 80vh;
   }
   .hero-text h1 {
     font-size: 3.2em;
@@ -60,14 +95,15 @@
     border-radius: 0;
   }
 
+  /* --- ИНСТРУМЕНТЫ --- */
   .tools-section {
-    padding: 50px 0;
+    padding: 70px 0;
     border-top: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
   }
   .tools-title {
     text-align: center;
-    font-size: 1.5em;
+    font-size: 1.8em;
     font-weight: 400;
     margin-bottom: 10px;
     color: #fff;
@@ -77,41 +113,71 @@
     color: var(--muted);
     font-family: system-ui, sans-serif;
     font-size: 0.95em;
-    margin-bottom: 35px;
+    margin-bottom: 45px;
   }
   .tools-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-    gap: 20px;
-    max-width: 900px;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+    max-width: 1000px;
     margin: 0 auto;
   }
   .tool {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
     background: var(--bg-card);
     border: 1px solid var(--border);
     border-radius: 16px;
-    padding: 20px 10px;
+    padding: 24px;
     transition: 0.3s;
-    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
   }
   .tool:hover {
     transform: translateY(-5px);
     border-color: var(--accent);
     box-shadow: 0 10px 25px rgba(0,0,0,0.4);
   }
-  .tool .icon { font-size: 1.8em; line-height: 1; }
+  .tool-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .tool .icon {
+    font-size: 1.8em;
+    line-height: 1;
+  }
   .tool .name {
     font-family: system-ui, sans-serif;
-    font-size: 0.85em;
+    font-size: 1.05em;
+    font-weight: 600;
     color: var(--accent);
     letter-spacing: 0.5px;
   }
+  .tool p {
+    font-family: system-ui, sans-serif;
+    font-size: 0.9em;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .tool .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 8px;
+  }
+  .tool .tag-list span {
+    font-family: system-ui, sans-serif;
+    font-size: 0.72em;
+    color: var(--accent);
+    background: rgba(232, 180, 188, 0.1);
+    border: 1px solid var(--border);
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
 
-  section { padding: 60px 0; border-bottom: 1px solid var(--border); }
+  /* --- СЕКЦИИ ПРОЕКТОВ --- */
+  section { padding: 70px 0; border-bottom: 1px solid var(--border); }
   .section-title {
     font-size: 1.8em;
     font-weight: 400;
@@ -161,6 +227,7 @@
     line-height: 1.7;
   }
 
+  /* --- КОНТАКТЫ --- */
   footer {
     padding: 60px 20px;
     text-align: center;
@@ -199,6 +266,7 @@
     color: var(--muted);
   }
 
+  /* --- АДАПТИВ --- */
   @media (max-width: 768px) {
     .hero { grid-template-columns: 1fr; text-align: center; padding: 40px 20px; min-height: auto; }
     .hero-text h1 { font-size: 2.3em; }
@@ -206,8 +274,10 @@
     .hero-image img { max-width: 300px; }
     .section-title { font-size: 1.5em; }
     .projects { grid-template-columns: 1fr; }
-    .tools-grid { grid-template-columns: repeat(2, 1fr); }
+    .tools-grid { grid-template-columns: 1fr; }
     .contacts-grid { grid-template-columns: 1fr; text-align: center; }
+    .top-nav { gap: 8px; padding: 10px 12px; }
+    .top-nav a { font-size: 0.85em; padding: 6px 14px; }
   }
   @media (max-width: 480px) {
     .hero-text h1 { font-size: 1.9em; }
@@ -217,7 +287,16 @@
 </head>
 <body>
 
-<div class="container">
+<!-- НАВИГАЦИЯ -->
+<nav class="top-nav">
+  <a href="#hero">Главная</a>
+  <a href="#tools">Инструменты</a>
+  <a href="#projects">Проекты</a>
+  <a href="#contacts">Контакты</a>
+</nav>
+
+<!-- ГЛАВНЫЙ ЭКРАН -->
+<div class="container" id="hero">
   <div class="hero">
     <div class="hero-text">
       <div class="sub">Портфолио</div>
@@ -233,26 +312,79 @@
   </div>
 </div>
 
-<div class="tools-section">
+<!-- ИНСТРУМЕНТЫ (РАСШИРЕНО) -->
+<div class="tools-section" id="tools">
   <div class="container">
     <h2 class="tools-title">Инструменты</h2>
-    <p class="tools-sub">Программы и технологии, с которыми я работаю</p>
+    <p class="tools-sub">Программы и технологии, с которыми я работаю каждый день</p>
     <div class="tools-grid">
-      <div class="tool"><span class="icon">🎨</span><span class="name">Figma</span></div>
-      <div class="tool"><span class="icon">🖼️</span><span class="name">Photoshop</span></div>
-      <div class="tool"><span class="icon">✒️</span><span class="name">Illustrator</span></div>
-      <div class="tool"><span class="icon">📐</span><span class="name">Adobe XD</span></div>
-      <div class="tool"><span class="icon">🎬</span><span class="name">After Effects</span></div>
-      <div class="tool"><span class="icon">🌐</span><span class="name">Tilda</span></div>
-      <div class="tool"><span class="icon">💻</span><span class="name">HTML</span></div>
-      <div class="tool"><span class="icon">🎨</span><span class="name">CSS</span></div>
-      <div class="tool"><span class="icon">⚡</span><span class="name">JavaScript</span></div>
-      <div class="tool"><span class="icon">🗄️</span><span class="name">PHP / БД</span></div>
+
+      <div class="tool">
+        <div class="tool-header"><span class="icon">🎨</span><span class="name">Figma</span></div>
+        <p>Основной инструмент для создания интерфейсов: прототипы, макеты, дизайн-системы и совместная работа с командой.</p>
+        <div class="tag-list"><span>UI/UX</span><span>Прототипы</span><span>Auto-layout</span></div>
+      </div>
+
+      <div class="tool">
+        <div class="tool-header"><span class="icon">🖼️</span><span class="name">Photoshop</span></div>
+        <p>Обработка изображений, ретушь, коллажи и подготовка графики для сайтов и печатных материалов.</p>
+        <div class="tag-list"><span>Ретушь</span><span>Коллаж</span><span>Цветокоррекция</span></div>
+      </div>
+
+      <div class="tool">
+        <div class="tool-header"><span class="icon">✒️</span><span class="name">Illustrator</span></div>
+        <p>Создание векторной графики: логотипы, иконки, иллюстрации, паттерны и полиграфия.</p>
+        <div class="tag-list"><span>Вектор</span><span>Логотипы</span><span>Иллюстрации</span></div>
+      </div>
+
+      <div class="tool">
+        <div class="tool-header"><span class="icon">📐</span><span class="name">Adobe XD</span></div>
+        <p>Проектирование пользовательских интерфейсов и кликабельных прототипов для мобильных и веб-приложений.</p>
+        <div class="tag-list"><span>Прототипы</span><span>Мобильные</span><span>UX</span></div>
+      </div>
+
+      <div class="tool">
+        <div class="tool-header"><span class="icon">🎬</span><span class="name">After Effects</span></div>
+        <p>Моушн-дизайн, анимация элементов интерфейса, промо-ролики и динамичная графика.</p>
+        <div class="tag-list"><span>Анимация</span><span>Моушн</span><span>Видео</span></div>
+      </div>
+
+      <div class="tool">
+        <div class="tool-header"><span class="icon">🌐</span><span class="name">Tilda</span></div>
+        <p>Сборка лендингов и сайтов-портфолио без кода: адаптивные блоки, настройка форм и SEO-базовые вещи.</p>
+        <div class="tag-list"><span>Лендинги</span><span>Zero-code</span><span>Адаптивность</span></div>
+      </div>
+
+      <div class="tool">
+        <div class="tool-header"><span class="icon">💻</span><span class="name">HTML</span></div>
+        <p>Семантическая разметка страниц, доступность и базовая структура любого веб-проекта.</p>
+        <div class="tag-list"><span>Семантика</span><span>Доступность</span><span>Структура</span></div>
+      </div>
+
+      <div class="tool">
+        <div class="tool-header"><span class="icon">🎨</span><span class="name">CSS</span></div>
+        <p>Оформление сайтов: адаптивная вёрстка, флексбоксы, гриды, анимации и кастомные стили.</p>
+        <div class="tag-list"><span>Flexbox</span><span>Grid</span><span>Адаптивность</span></div>
+      </div>
+
+      <div class="tool">
+        <div class="tool-header"><span class="icon">⚡</span><span class="name">JavaScript</span></div>
+        <p>Интерактивность на страницах: меню, слайдеры, формы, динамические элементы и работа с API.</p>
+        <div class="tag-list"><span>DOM</span><span>События</span><span>API</span></div>
+      </div>
+
+      <div class="tool">
+        <div class="tool-header"><span class="icon">🗄️</span><span class="name">PHP / БД</span></div>
+        <p>Серверная логика, обработка форм, авторизация и работа с базами данных (MySQL).</p>
+        <div class="tag-list"><span>Backend</span><span>MySQL</span><span>Формы</span></div>
+      </div>
+
     </div>
   </div>
 </div>
 
-<div class="container">
+<!-- ПРОЕКТЫ -->
+<div class="container" id="projects">
   <section>
     <h2 class="section-title">Проекты</h2>
     <div class="projects">
@@ -268,7 +400,8 @@
   </section>
 </div>
 
-<footer>
+<!-- КОНТАКТЫ -->
+<footer id="contacts">
   <h2>Мои контакты</h2>
   <div class="contacts-grid">
     <div class="contacts-text">
@@ -277,7 +410,6 @@
       <p>Telegram: <a href="https://t.me/heynaastya">@heynaastya</a></p>
     </div>
     <div class="qr-block">
-      <!-- Пробуем все варианты имени файла -->
       <img id="qrImg" src="qr-code.jpg" alt="QR-код Telegram"
            onerror="
              if (this.src.indexOf('qr-code.jpg') !== -1) this.src='qr-code.png';
