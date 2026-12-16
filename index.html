@@ -24,7 +24,6 @@
   }
   .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
 
-  /* --- НАВИГАЦИЯ СВЕРХУ --- */
   .top-nav {
     position: sticky;
     top: 0;
@@ -58,7 +57,6 @@
     transform: translateY(-2px);
   }
 
-  /* --- ГЛАВНЫЙ ЭКРАН --- */
   .hero {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -95,7 +93,6 @@
     border-radius: 0;
   }
 
-  /* --- ИНСТРУМЕНТЫ --- */
   .tools-section {
     padding: 70px 0;
     border-top: 1px solid var(--border);
@@ -173,7 +170,6 @@
     border-radius: 20px;
   }
 
-  /* --- СЕКЦИИ ПРОЕКТОВ --- */
   section { padding: 70px 0; border-bottom: 1px solid var(--border); }
   .section-title {
     font-size: 1.8em;
@@ -224,25 +220,6 @@
     line-height: 1.7;
   }
 
-  /* --- ГАЛЕРЕЯ КАРТИНОК --- */
-  .project-media {
-    margin-bottom: 18px;
-    border-radius: 10px;
-    overflow: hidden;
-    border: 1px solid var(--border);
-    background: #2a050c;
-  }
-  .project-media img {
-    display: block;
-    width: 100%;
-    height: auto;
-    transition: 0.3s;
-  }
-  .project-card:hover .project-media img {
-    transform: scale(1.02);
-  }
-
-  /* --- СЕТКА КАРТИНОК (3 шт в ряд) --- */
   .screens-3 {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -261,7 +238,6 @@
     transform: scale(1.02);
   }
 
-  /* --- СЕТКА ЭКРАНОВ ПРИЛОЖЕНИЯ (5 шт) --- */
   .app-screens {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
@@ -280,7 +256,42 @@
     transform: scale(1.02);
   }
 
-  /* --- КОНТАКТЫ --- */
+  .video-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .video-gallery img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #2a050c;
+    transition: 0.3s;
+  }
+  .project-card:hover .video-gallery img {
+    transform: scale(1.02);
+  }
+
+  .photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .photo-gallery img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #2a050c;
+    transition: 0.3s;
+  }
+  .project-card:hover .photo-gallery img {
+    transform: scale(1.02);
+  }
+
   footer {
     padding: 60px 20px;
     text-align: center;
@@ -319,7 +330,6 @@
     color: var(--muted);
   }
 
-  /* --- АДАПТИВ --- */
   @media (max-width: 768px) {
     .hero { grid-template-columns: 1fr; text-align: center; padding: 40px 20px; min-height: auto; }
     .hero-text h1 { font-size: 2.3em; }
@@ -332,19 +342,19 @@
     .top-nav { gap: 8px; padding: 10px 12px; }
     .top-nav a { font-size: 0.85em; padding: 6px 14px; }
     .app-screens { grid-template-columns: repeat(3, 1fr); }
-    .screens-3 { grid-template-columns: repeat(3, 1fr); }
+    .video-gallery { grid-template-columns: 1fr; }
   }
   @media (max-width: 480px) {
     .hero-text h1 { font-size: 1.9em; }
     .container { padding: 0 16px; }
     .app-screens { grid-template-columns: repeat(2, 1fr); }
     .screens-3 { grid-template-columns: repeat(2, 1fr); }
+    .photo-gallery { grid-template-columns: repeat(2, 1fr); }
   }
 </style>
 </head>
 <body>
 
-<!-- НАВИГАЦИЯ -->
 <nav class="top-nav">
   <a href="#hero">Главная</a>
   <a href="#tools">Инструменты</a>
@@ -352,7 +362,6 @@
   <a href="#contacts">Контакты</a>
 </nav>
 
-<!-- ГЛАВНЫЙ ЭКРАН -->
 <div class="container" id="hero">
   <div class="hero">
     <div class="hero-text">
@@ -369,7 +378,6 @@
   </div>
 </div>
 
-<!-- ИНСТРУМЕНТЫ -->
 <div class="tools-section" id="tools">
   <div class="container">
     <h2 class="tools-title">Инструменты</h2>
@@ -429,7 +437,6 @@
   </div>
 </div>
 
-<!-- ПРОЕКТЫ -->
 <div class="container" id="projects">
   <section>
     <h2 class="section-title">Проекты</h2>
@@ -441,7 +448,6 @@
         <p>Разработка концепции и дизайна личного сайта. Тёмная цветовая гамма, акцент на визуальном образе и типографике.</p>
       </div>
 
-      <!-- Цветочный магазин с картинками С1-С3 -->
       <div class="project-card">
         <span class="tag">Веб-дизайн</span>
         <h3>Сайт цветочного магазина «Букетная Симфония»</h3>
@@ -453,7 +459,6 @@
         <p>Создание сайта для магазина цветов: разработка структуры, дизайн каталога, страниц с букетами и формы заказа.</p>
       </div>
 
-      <!-- Портфолио 2.0 с картинками ПР1-ПР3 -->
       <div class="project-card">
         <span class="tag">Веб-разработка</span>
         <h3>Сайт-портфолио 2.0</h3>
@@ -465,7 +470,6 @@
         <p>Обновлённая версия портфолио с современной подачей проектов, галереей работ и адаптацией под мобильные.</p>
       </div>
 
-      <!-- Приложение с П1-П5 -->
       <div class="project-card">
         <span class="tag">Мобильное приложение</span>
         <h3>Приложение для поиска историй</h3>
@@ -480,14 +484,30 @@
       </div>
 
       <div class="project-card">
-        <span class="tag">Полиграфия</span>
-        <h3>Рекламное видео и афиши</h3>
-        <p>Серия постеров и афиш для мероприятий. Работа с крупной типографикой и контрастными цветами.</p>
+        <span class="tag">Рекламное видео</span>
+        <h3>Рекламный ролик для ресторана «7 Граней»</h3>
+        <div class="video-gallery">
+          <img src="В1.png" alt="Кадр 1">
+          <img src="В2.png" alt="Кадр 2">
+          <img src="В3.png" alt="Кадр 3">
+          <img src="В4.png" alt="Кадр 4">
+          <img src="В5.png" alt="Кадр 5">
+          <img src="В6.png" alt="Кадр 6">
+          <img src="В7.png" alt="Кадр 7">
+          <img src="В8.png" alt="Кадр 8">
+          <img src="В9.png" alt="Кадр 9">
+        </div>
+        <p>Серия постеров, афиш и рекламный ролик для ресторана с бильярдом. Работа с крупной типографикой, контрастным светом и атмосферой заведения.</p>
       </div>
 
       <div class="project-card">
         <span class="tag">Фотография</span>
         <h3>Съёмка на плёнку</h3>
+        <div class="photo-gallery">
+          <img src="Ф1.png" alt="Фото 1">
+          <img src="Ф2.png" alt="Фото 2">
+          <img src="Ф3.png" alt="Фото 3">
+        </div>
         <p>Авторская серия аналоговых фотографий. Игра света и тени, портретные и постановочные кадры.</p>
       </div>
 
@@ -507,7 +527,6 @@
   </section>
 </div>
 
-<!-- КОНТАКТЫ -->
 <footer id="contacts">
   <h2>Мои контакты</h2>
   <div class="contacts-grid">
