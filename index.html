@@ -224,7 +224,44 @@
     line-height: 1.7;
   }
 
-  /* --- ГАЛЕРЕЯ ЭКРАНОВ ПРИЛОЖЕНИЯ --- */
+  /* --- ГАЛЕРЕЯ КАРТИНОК --- */
+  .project-media {
+    margin-bottom: 18px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #2a050c;
+  }
+  .project-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: 0.3s;
+  }
+  .project-card:hover .project-media img {
+    transform: scale(1.02);
+  }
+
+  /* --- СЕТКА КАРТИНОК (3 шт в ряд) --- */
+  .screens-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .screens-3 img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #2a050c;
+    transition: 0.3s;
+  }
+  .project-card:hover .screens-3 img {
+    transform: scale(1.02);
+  }
+
+  /* --- СЕТКА ЭКРАНОВ ПРИЛОЖЕНИЯ (5 шт) --- */
   .app-screens {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
@@ -295,11 +332,13 @@
     .top-nav { gap: 8px; padding: 10px 12px; }
     .top-nav a { font-size: 0.85em; padding: 6px 14px; }
     .app-screens { grid-template-columns: repeat(3, 1fr); }
+    .screens-3 { grid-template-columns: repeat(3, 1fr); }
   }
   @media (max-width: 480px) {
     .hero-text h1 { font-size: 1.9em; }
     .container { padding: 0 16px; }
     .app-screens { grid-template-columns: repeat(2, 1fr); }
+    .screens-3 { grid-template-columns: repeat(2, 1fr); }
   }
 </style>
 </head>
@@ -402,19 +441,31 @@
         <p>Разработка концепции и дизайна личного сайта. Тёмная цветовая гамма, акцент на визуальном образе и типографике.</p>
       </div>
 
+      <!-- Цветочный магазин с картинками С1-С3 -->
       <div class="project-card">
         <span class="tag">Веб-дизайн</span>
         <h3>Сайт цветочного магазина «Букетная Симфония»</h3>
+        <div class="screens-3">
+          <img src="С1.jpg" alt="Цветочный сайт 1" onerror="if(this.src.indexOf('.jpg')!==-1)this.src='С1.png';else if(this.src.indexOf('.png')!==-1)this.src='С1';else this.style.display='none';">
+          <img src="С2.jpg" alt="Цветочный сайт 2" onerror="if(this.src.indexOf('.jpg')!==-1)this.src='С2.png';else if(this.src.indexOf('.png')!==-1)this.src='С2';else this.style.display='none';">
+          <img src="С3.jpg" alt="Цветочный сайт 3" onerror="if(this.src.indexOf('.jpg')!==-1)this.src='С3.png';else if(this.src.indexOf('.png')!==-1)this.src='С3';else this.style.display='none';">
+        </div>
         <p>Создание сайта для магазина цветов: разработка структуры, дизайн каталога, страниц с букетами и формы заказа.</p>
       </div>
 
+      <!-- Портфолио 2.0 с картинками ПР1-ПР3 -->
       <div class="project-card">
         <span class="tag">Веб-разработка</span>
         <h3>Сайт-портфолио 2.0</h3>
+        <div class="screens-3">
+          <img src="ПР1.jpg" alt="Портфолио 2.0 — экран 1" onerror="if(this.src.indexOf('.jpg')!==-1)this.src='ПР1.png';else if(this.src.indexOf('.png')!==-1)this.src='ПР1';else this.style.display='none';">
+          <img src="ПР2.jpg" alt="Портфолио 2.0 — экран 2" onerror="if(this.src.indexOf('.jpg')!==-1)this.src='ПР2.png';else if(this.src.indexOf('.png')!==-1)this.src='ПР2';else this.style.display='none';">
+          <img src="ПР3.jpg" alt="Портфолио 2.0 — экран 3" onerror="if(this.src.indexOf('.jpg')!==-1)this.src='ПР3.png';else if(this.src.indexOf('.png')!==-1)this.src='ПР3';else this.style.display='none';">
+        </div>
         <p>Обновлённая версия портфолио с современной подачей проектов, галереей работ и адаптацией под мобильные.</p>
       </div>
 
-      <!-- ПРИЛОЖЕНИЕ С КАРТИНКАМИ П1-П5 -->
+      <!-- Приложение с П1-П5 -->
       <div class="project-card">
         <span class="tag">Мобильное приложение</span>
         <h3>Приложение для поиска историй</h3>
