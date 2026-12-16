@@ -284,6 +284,39 @@
   }
   .project-card:hover .photo-gallery img { transform: scale(1.02); }
 
+  /* Сетка для 2 больших картинок (айдентика) */
+  .screens-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .screens-2 img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #2a050c;
+    transition: 0.3s;
+  }
+  .project-card:hover .screens-2 img { transform: scale(1.02); }
+
+  /* Сетка для одной большой картинки (Blender) */
+  .single-image {
+    margin-bottom: 18px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #2a050c;
+  }
+  .single-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: 0.3s;
+  }
+  .project-card:hover .single-image img { transform: scale(1.02); }
+
   footer {
     padding: 60px 20px;
     text-align: center;
@@ -335,6 +368,7 @@
     .top-nav a { font-size: 0.85em; padding: 6px 14px; }
     .app-screens { grid-template-columns: repeat(3, 1fr); }
     .video-gallery { grid-template-columns: 1fr; }
+    .screens-2 { grid-template-columns: 1fr; }
   }
   @media (max-width: 480px) {
     .hero-text h1 { font-size: 1.9em; }
@@ -503,15 +537,27 @@
         <p>Авторская серия аналоговых фотографий. Игра света и тени, портретные и постановочные кадры.</p>
       </div>
 
+      <!-- 3D-моделирование с картинкой Б1 -->
       <div class="project-card">
         <span class="tag">3D-моделирование</span>
         <h3>3D-моделирование в Blender</h3>
+        <div class="single-image">
+          <img src="Б1.png" alt="3D-сцена в Blender"
+               onerror="if(this.src.indexOf('.png')!==-1)this.src='Б1.jpg';else if(this.src.indexOf('.jpg')!==-1)this.src='Б1';else this.style.display='none';">
+        </div>
         <p>Создание трёхмерных объектов и композиций: моделирование, работа с материалами, светом и рендерингом сцены.</p>
       </div>
 
+      <!-- Айдентика и мерч с картинками А1 и А2 -->
       <div class="project-card">
         <span class="tag">Айдентика и мерч</span>
         <h3>Разработка айдентики и мерча</h3>
+        <div class="screens-2">
+          <img src="А1.png" alt="Айдентика — мерч 7 Граней"
+               onerror="if(this.src.indexOf('.png')!==-1)this.src='А1.jpg';else if(this.src.indexOf('.jpg')!==-1)this.src='А1';else this.style.display='none';">
+          <img src="А2.png" alt="Айдентика — мерч Гжель"
+               onerror="if(this.src.indexOf('.png')!==-1)this.src='А2.jpg';else if(this.src.indexOf('.jpg')!==-1)this.src='А2';else this.style.display='none';">
+        </div>
         <p>Создание фирменного стиля и мерча: логотипы, паттерны, цветовая палитра, брендированная продукция и носители.</p>
       </div>
 
