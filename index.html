@@ -93,9 +93,63 @@
     border-radius: 0;
   }
 
-  .tools-section {
+  /* --- О СЕБЕ --- */
+  .about-section {
     padding: 70px 0;
     border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+  .about-text p {
+    font-family: system-ui, sans-serif;
+    font-size: 1em;
+    color: var(--muted);
+    margin-bottom: 16px;
+    line-height: 1.8;
+  }
+  .about-text p strong {
+    color: var(--text);
+  }
+  .about-facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .fact-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    text-align: center;
+    transition: 0.3s;
+  }
+  .fact-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+  }
+  .fact-card .num {
+    display: block;
+    font-size: 1.8em;
+    font-weight: 700;
+    color: var(--accent);
+    font-family: system-ui, sans-serif;
+    margin-bottom: 4px;
+  }
+  .fact-card .label {
+    font-family: system-ui, sans-serif;
+    font-size: 0.8em;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .tools-section {
+    padding: 70px 0;
     border-bottom: 1px solid var(--border);
   }
   .tools-title {
@@ -284,7 +338,6 @@
   }
   .project-card:hover .photo-gallery img { transform: scale(1.02); }
 
-  /* Сетка для 2 больших картинок (айдентика) */
   .screens-2 {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -301,7 +354,6 @@
   }
   .project-card:hover .screens-2 img { transform: scale(1.02); }
 
-  /* Сетка для одной большой картинки (Blender) */
   .single-image {
     margin-bottom: 18px;
     border-radius: 8px;
@@ -369,6 +421,7 @@
     .app-screens { grid-template-columns: repeat(3, 1fr); }
     .video-gallery { grid-template-columns: 1fr; }
     .screens-2 { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 480px) {
     .hero-text h1 { font-size: 1.9em; }
@@ -376,6 +429,7 @@
     .app-screens { grid-template-columns: repeat(2, 1fr); }
     .screens-3 { grid-template-columns: repeat(2, 1fr); }
     .photo-gallery { grid-template-columns: repeat(2, 1fr); }
+    .about-facts { grid-template-columns: 1fr 1fr; }
   }
 </style>
 </head>
@@ -383,6 +437,7 @@
 
 <nav class="top-nav">
   <a href="#hero">Главная</a>
+  <a href="#about">О себе</a>
   <a href="#tools">Инструменты</a>
   <a href="#projects">Проекты</a>
   <a href="#contacts">Контакты</a>
@@ -404,6 +459,39 @@
   </div>
 </div>
 
+<!-- О СЕБЕ -->
+<div class="about-section" id="about">
+  <div class="container">
+    <h2 class="section-title">О себе</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Меня зовут <strong>Анастасия Ощепкина</strong>, мне 20 лет. Я учусь в <strong>РГУ им. А.Н. Косыгина</strong> и развиваюсь в сфере дизайна и веб-разработки.</p>
+        <p>Создаю сайты, мобильные приложения, занимаюсь айдентикой, рекламной графикой, 3D-моделированием и фотографией. Люблю, когда проект цельный: от идеи и структуры до аккуратной вёрстки и типографики.</p>
+        <p>В работе использую Figma, Photoshop, Illustrator, After Effects, Tilda, Blender, а также HTML, CSS, JavaScript и PHP. Открыта к интересным проектам и коллаборациям.</p>
+      </div>
+      <div class="about-facts">
+        <div class="fact-card">
+          <span class="num">20</span>
+          <span class="label">Лет</span>
+        </div>
+        <div class="fact-card">
+          <span class="num">РГУ</span>
+          <span class="label">им. Косыгина</span>
+        </div>
+        <div class="fact-card">
+          <span class="num">10+</span>
+          <span class="label">Инструментов</span>
+        </div>
+        <div class="fact-card">
+          <span class="num">5</span>
+          <span class="label">Направлений</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ИНСТРУМЕНТЫ -->
 <div class="tools-section" id="tools">
   <div class="container">
     <h2 class="tools-title">Инструменты</h2>
@@ -537,7 +625,6 @@
         <p>Авторская серия аналоговых фотографий. Игра света и тени, портретные и постановочные кадры.</p>
       </div>
 
-      <!-- 3D-моделирование с картинкой Б1 -->
       <div class="project-card">
         <span class="tag">3D-моделирование</span>
         <h3>3D-моделирование в Blender</h3>
@@ -548,7 +635,6 @@
         <p>Создание трёхмерных объектов и композиций: моделирование, работа с материалами, светом и рендерингом сцены.</p>
       </div>
 
-      <!-- Айдентика и мерч с картинками А1 и А2 -->
       <div class="project-card">
         <span class="tag">Айдентика и мерч</span>
         <h3>Разработка айдентики и мерча</h3>
