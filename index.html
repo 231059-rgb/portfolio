@@ -154,6 +154,7 @@
   .project-card {
     background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
     padding: 28px; transition: 0.3s; display: flex; flex-direction: column;
+    cursor: pointer; /* Курсор-указатель, чтобы было видно, что карточка кликабельна */
   }
   .project-card:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: 0 12px 30px rgba(0,0,0,0.4); }
   .project-card .tag {
@@ -169,7 +170,6 @@
   .screens-3 img, .app-screens img, .video-gallery img, .photo-gallery img, .screens-2 img, .single-image img {
     width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border);
     background: #2a050c; transition: 0.3s;
-    cursor: zoom-in; /* курсор-лупа при наведении */
   }
   .project-card:hover .screens-3 img,
   .project-card:hover .app-screens img,
@@ -187,39 +187,48 @@
   .single-image { margin-bottom: 18px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); background: #2a050c; }
   .single-image img { display: block; }
 
-  /* --- ЛАЙТБОКС (увеличение по клику) --- */
+  /* --- ЛАЙТБОКС (МОДАЛЬНОЕ ОКНО С ГАЛЕРЕЕЙ) --- */
   .lightbox {
     display: none;
     position: fixed;
     z-index: 999;
     left: 0; top: 0;
     width: 100%; height: 100%;
-    background: rgba(20, 3, 6, 0.94);
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
+    background: rgba(20, 3, 6, 0.95);
+    padding: 40px 20px;
+    overflow-y: auto;
     animation: fadeIn 0.2s ease;
   }
-  .lightbox.open { display: flex; }
-  .lightbox img {
-    max-width: 95%;
-    max-height: 92vh;
-    object-fit: contain;
-    border-radius: 10px;
-    border: 2px solid var(--accent);
-    box-shadow: 0 0 60px rgba(232,180,188,0.25);
+  .lightbox.open { display: flex; flex-direction: column; align-items: center; }
+  .lightbox-header {
+    width: 100%; max-width: 1200px;
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 20px;
+    color: #fff;
+    font-family: system-ui, sans-serif;
+    font-size: 1.2em;
   }
   .lightbox-close {
-    position: absolute;
-    top: 20px; right: 30px;
-    font-size: 2.2em;
-    color: var(--accent);
-    cursor: pointer;
-    font-family: system-ui, sans-serif;
-    transition: 0.2s;
-    line-height: 1;
+    font-size: 2em; color: var(--accent); cursor: pointer;
+    transition: 0.2s; line-height: 1;
   }
   .lightbox-close:hover { color: #fff; transform: scale(1.1); }
+  .lightbox-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    width: 100%;
+    max-width: 1200px;
+    justify-content: center;
+  }
+  .lightbox-gallery img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 2px solid var(--accent);
+    background: #2a050c;
+    box-shadow: 0 0 30px rgba(232,180,188,0.15);
+  }
   @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
   footer { padding: 60px 20px; text-align: center; background: var(--bg-card); }
@@ -330,13 +339,13 @@
     <h2 class="section-title">Проекты</h2>
     <div class="projects">
 
-      <div class="project-card">
+      <div class="project-card" data-gallery="">
         <span class="tag">Веб-дизайн</span>
         <h3>Персональный сайт-портфолио</h3>
         <p>Разработка концепции и дизайна личного сайта. Тёмная цветовая гамма, акцент на визуальном образе и типографике.</p>
       </div>
 
-      <div class="project-card">
+      <div class="project-card" data-gallery="С1.png,С2.png,С3.png">
         <span class="tag">Веб-дизайн</span>
         <h3>Сайт цветочного магазина «Букетная Симфония»</h3>
         <div class="screens-3">
@@ -347,7 +356,7 @@
         <p>Создание сайта для магазина цветов: разработка структуры, дизайн каталога, страниц с букетами и формы заказа.</p>
       </div>
 
-      <div class="project-card">
+      <div class="project-card" data-gallery="ПР1.png,ПР2.png,ПР3.png">
         <span class="tag">Веб-разработка</span>
         <h3>Сайт-портфолио 2.0</h3>
         <div class="screens-3">
@@ -358,7 +367,7 @@
         <p>Обновлённая версия портфолио с современной подачей проектов, галереей работ и адаптацией под мобильные.</p>
       </div>
 
-      <div class="project-card">
+      <div class="project-card" data-gallery="П1.png,П2.png,П3.png,П4.png,П5.png">
         <span class="tag">Мобильное приложение</span>
         <h3>Приложение для поиска историй</h3>
         <div class="app-screens">
@@ -371,7 +380,7 @@
         <p>Дизайн мобильного приложения: экраны ленты, профиля и поиска. Работа с навигацией и карточками историй.</p>
       </div>
 
-      <div class="project-card">
+      <div class="project-card" data-gallery="В1.png,В2.png,В3.png,В4.png,В5.png,В6.png,В7.png,В8.png,В9.png">
         <span class="tag">Рекламное видео</span>
         <h3>Рекламный ролик для ресторана «7 Граней»</h3>
         <div class="video-gallery">
@@ -382,7 +391,7 @@
         <p>Серия постеров, афиш и рекламный ролик для ресторана с бильярдом. Работа с крупной типографикой, контрастным светом и атмосферой заведения.</p>
       </div>
 
-      <div class="project-card">
+      <div class="project-card" data-gallery="Ф1.png,Ф2.png,Ф3.png">
         <span class="tag">Фотография</span>
         <h3>Съёмка на плёнку</h3>
         <div class="photo-gallery">
@@ -391,7 +400,7 @@
         <p>Авторская серия аналоговых фотографий. Игра света и тени, портретные и постановочные кадры.</p>
       </div>
 
-      <div class="project-card">
+      <div class="project-card" data-gallery="Б1.png">
         <span class="tag">3D-моделирование</span>
         <h3>3D-моделирование в Blender</h3>
         <div class="single-image">
@@ -400,7 +409,7 @@
         <p>Создание трёхмерных объектов и композиций: моделирование, работа с материалами, светом и рендерингом сцены.</p>
       </div>
 
-      <div class="project-card">
+      <div class="project-card" data-gallery="А1.png,А2.png">
         <span class="tag">Айдентика и мерч</span>
         <h3>Разработка айдентики и мерча</h3>
         <div class="screens-2">
@@ -430,44 +439,58 @@
   </div>
 </footer>
 
-<!-- ОКНО ДЛЯ УВЕЛИЧЕНИЯ КАРТИНОК -->
+<!-- МОДАЛЬНОЕ ОКНО ДЛЯ ВСЕХ ФОТО ПРОЕКТА -->
 <div class="lightbox" id="lightbox">
-  <span class="lightbox-close" id="lightbox-close">✕</span>
-  <img id="lightbox-img" src="" alt="Увеличенное изображение">
+  <div class="lightbox-header">
+    <span id="lightbox-title">Проект</span>
+    <span class="lightbox-close" id="lightbox-close">✕</span>
+  </div>
+  <div class="lightbox-gallery" id="lightbox-gallery"></div>
 </div>
 
 <script>
-  // Находим все картинки внутри карточек проектов (кроме hero и qr)
-  const images = document.querySelectorAll('.project-card img');
+  const cards = document.querySelectorAll('.project-card');
   const lightbox = document.getElementById('lightbox');
-  const lightboxImg = document.getElementById('lightbox-img');
+  const gallery = document.getElementById('lightbox-gallery');
+  const titleEl = document.getElementById('lightbox-title');
   const closeBtn = document.getElementById('lightbox-close');
 
-  images.forEach(img => {
-    img.addEventListener('click', () => {
-      lightboxImg.src = img.src;
-      lightboxImg.alt = img.alt;
+  cards.forEach(card => {
+    card.addEventListener('click', () => {
+      const galleryData = card.getAttribute('data-gallery');
+      const title = card.querySelector('h3')?.textContent || 'Проект';
+
+      // Если галерея пустая (проект без фото) — ничего не открываем
+      if (!galleryData) return;
+
+      const files = galleryData.split(',').map(s => s.trim()).filter(Boolean);
+      gallery.innerHTML = '';
+
+      files.forEach(file => {
+        const img = document.createElement('img');
+        img.src = file;
+        img.alt = title;
+        img.onerror = function() {
+          if (file.endsWith('.png')) this.src = file.replace('.png', '.jpg');
+          else if (file.endsWith('.jpg')) this.src = file.replace('.jpg', '');
+          else this.style.display = 'none';
+        };
+        gallery.appendChild(img);
+      });
+
+      titleEl.textContent = title;
       lightbox.classList.add('open');
     });
   });
 
-  // Закрытие по крестику
-  closeBtn.addEventListener('click', () => {
-    lightbox.classList.remove('open');
-  });
+  closeBtn.addEventListener('click', () => lightbox.classList.remove('open'));
 
-  // Закрытие по клику на тёмный фон (но не по самой картинке)
   lightbox.addEventListener('click', (e) => {
-    if (e.target === lightbox) {
-      lightbox.classList.remove('open');
-    }
+    if (e.target === lightbox) lightbox.classList.remove('open');
   });
 
-  // Закрытие по клавише Esc
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      lightbox.classList.remove('open');
-    }
+    if (e.key === 'Escape') lightbox.classList.remove('open');
   });
 </script>
 
