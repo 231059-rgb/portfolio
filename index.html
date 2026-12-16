@@ -142,10 +142,7 @@
     align-items: center;
     gap: 14px;
   }
-  .tool .icon {
-    font-size: 1.8em;
-    line-height: 1;
-  }
+  .tool .icon { font-size: 1.8em; line-height: 1; }
   .tool .name {
     font-family: system-ui, sans-serif;
     font-size: 1.05em;
@@ -227,6 +224,25 @@
     line-height: 1.7;
   }
 
+  /* --- ГАЛЕРЕЯ ЭКРАНОВ ПРИЛОЖЕНИЯ --- */
+  .app-screens {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .app-screens img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #2a050c;
+    transition: 0.3s;
+  }
+  .project-card:hover .app-screens img {
+    transform: scale(1.02);
+  }
+
   /* --- КОНТАКТЫ --- */
   footer {
     padding: 60px 20px;
@@ -278,10 +294,12 @@
     .contacts-grid { grid-template-columns: 1fr; text-align: center; }
     .top-nav { gap: 8px; padding: 10px 12px; }
     .top-nav a { font-size: 0.85em; padding: 6px 14px; }
+    .app-screens { grid-template-columns: repeat(3, 1fr); }
   }
   @media (max-width: 480px) {
     .hero-text h1 { font-size: 1.9em; }
     .container { padding: 0 16px; }
+    .app-screens { grid-template-columns: repeat(2, 1fr); }
   }
 </style>
 </head>
@@ -312,73 +330,62 @@
   </div>
 </div>
 
-<!-- ИНСТРУМЕНТЫ (РАСШИРЕНО) -->
+<!-- ИНСТРУМЕНТЫ -->
 <div class="tools-section" id="tools">
   <div class="container">
     <h2 class="tools-title">Инструменты</h2>
     <p class="tools-sub">Программы и технологии, с которыми я работаю каждый день</p>
     <div class="tools-grid">
-
       <div class="tool">
         <div class="tool-header"><span class="icon">🎨</span><span class="name">Figma</span></div>
         <p>Основной инструмент для создания интерфейсов: прототипы, макеты, дизайн-системы и совместная работа с командой.</p>
         <div class="tag-list"><span>UI/UX</span><span>Прототипы</span><span>Auto-layout</span></div>
       </div>
-
       <div class="tool">
         <div class="tool-header"><span class="icon">🖼️</span><span class="name">Photoshop</span></div>
         <p>Обработка изображений, ретушь, коллажи и подготовка графики для сайтов и печатных материалов.</p>
         <div class="tag-list"><span>Ретушь</span><span>Коллаж</span><span>Цветокоррекция</span></div>
       </div>
-
       <div class="tool">
         <div class="tool-header"><span class="icon">✒️</span><span class="name">Illustrator</span></div>
         <p>Создание векторной графики: логотипы, иконки, иллюстрации, паттерны и полиграфия.</p>
         <div class="tag-list"><span>Вектор</span><span>Логотипы</span><span>Иллюстрации</span></div>
       </div>
-
       <div class="tool">
         <div class="tool-header"><span class="icon">📐</span><span class="name">Adobe XD</span></div>
         <p>Проектирование пользовательских интерфейсов и кликабельных прототипов для мобильных и веб-приложений.</p>
         <div class="tag-list"><span>Прототипы</span><span>Мобильные</span><span>UX</span></div>
       </div>
-
       <div class="tool">
         <div class="tool-header"><span class="icon">🎬</span><span class="name">After Effects</span></div>
         <p>Моушн-дизайн, анимация элементов интерфейса, промо-ролики и динамичная графика.</p>
         <div class="tag-list"><span>Анимация</span><span>Моушн</span><span>Видео</span></div>
       </div>
-
       <div class="tool">
         <div class="tool-header"><span class="icon">🌐</span><span class="name">Tilda</span></div>
         <p>Сборка лендингов и сайтов-портфолио без кода: адаптивные блоки, настройка форм и SEO-базовые вещи.</p>
         <div class="tag-list"><span>Лендинги</span><span>Zero-code</span><span>Адаптивность</span></div>
       </div>
-
       <div class="tool">
         <div class="tool-header"><span class="icon">💻</span><span class="name">HTML</span></div>
         <p>Семантическая разметка страниц, доступность и базовая структура любого веб-проекта.</p>
         <div class="tag-list"><span>Семантика</span><span>Доступность</span><span>Структура</span></div>
       </div>
-
       <div class="tool">
         <div class="tool-header"><span class="icon">🎨</span><span class="name">CSS</span></div>
         <p>Оформление сайтов: адаптивная вёрстка, флексбоксы, гриды, анимации и кастомные стили.</p>
         <div class="tag-list"><span>Flexbox</span><span>Grid</span><span>Адаптивность</span></div>
       </div>
-
       <div class="tool">
         <div class="tool-header"><span class="icon">⚡</span><span class="name">JavaScript</span></div>
         <p>Интерактивность на страницах: меню, слайдеры, формы, динамические элементы и работа с API.</p>
         <div class="tag-list"><span>DOM</span><span>События</span><span>API</span></div>
       </div>
-
       <div class="tool">
         <div class="tool-header"><span class="icon">🗄️</span><span class="name">PHP / БД</span></div>
         <p>Серверная логика, обработка форм, авторизация и работа с базами данных (MySQL).</p>
         <div class="tag-list"><span>Backend</span><span>MySQL</span><span>Формы</span></div>
       </div>
-
     </div>
   </div>
 </div>
@@ -388,14 +395,63 @@
   <section>
     <h2 class="section-title">Проекты</h2>
     <div class="projects">
-      <div class="project-card"><span class="tag">Веб-дизайн</span><h3>Персональный сайт-портфолио</h3><p>Разработка концепции и дизайна личного сайта. Тёмная цветовая гамма, акцент на визуальном образе и типографике.</p></div>
-      <div class="project-card"><span class="tag">Веб-дизайн</span><h3>Сайт цветочного магазина «Букетная Садовод»</h3><p>Создание сайта для магазина цветов: разработка структуры, дизайн каталога и страниц с букетами.</p></div>
-      <div class="project-card"><span class="tag">Веб-разработка</span><h3>Сайт-портфолио 2.0</h3><p>Обновлённая версия портфолио с современной подачей проектов, галереей работ и адаптацией под мобильные.</p></div>
-      <div class="project-card"><span class="tag">Мобильное приложение</span><h3>Приложение для поиска историй</h3><p>Дизайн мобильного приложения: экраны ленты, профиля и поиска. Работа с навигацией и карточками историй.</p></div>
-      <div class="project-card"><span class="tag">Полиграфия</span><h3>Рекламное видео и афиши</h3><p>Серия постеров и афиш для мероприятий. Работа с крупной типографикой и контрастными цветами.</p></div>
-      <div class="project-card"><span class="tag">Фотография</span><h3>Съёмка на плёнку</h3><p>Авторская серия аналоговых фотографий. Игра света и тени, портретные и постановочные кадры.</p></div>
-      <div class="project-card"><span class="tag">Иллюстрация</span><h3>Эскизы рисунков и артбуков</h3><p>Серия иллюстраций и эскизов для артбуков. Работа с цветом, формой и композицией.</p></div>
-      <div class="project-card"><span class="tag">Декор</span><h3>Адаптация героев мультфильмов</h3><p>Роспись предметов интерьера и декора по мотивам персонажей. Работа с керамикой и текстилем.</p></div>
+
+      <div class="project-card">
+        <span class="tag">Веб-дизайн</span>
+        <h3>Персональный сайт-портфолио</h3>
+        <p>Разработка концепции и дизайна личного сайта. Тёмная цветовая гамма, акцент на визуальном образе и типографике.</p>
+      </div>
+
+      <div class="project-card">
+        <span class="tag">Веб-дизайн</span>
+        <h3>Сайт цветочного магазина «Букетная Симфония»</h3>
+        <p>Создание сайта для магазина цветов: разработка структуры, дизайн каталога, страниц с букетами и формы заказа.</p>
+      </div>
+
+      <div class="project-card">
+        <span class="tag">Веб-разработка</span>
+        <h3>Сайт-портфолио 2.0</h3>
+        <p>Обновлённая версия портфолио с современной подачей проектов, галереей работ и адаптацией под мобильные.</p>
+      </div>
+
+      <!-- ПРИЛОЖЕНИЕ С КАРТИНКАМИ П1-П5 -->
+      <div class="project-card">
+        <span class="tag">Мобильное приложение</span>
+        <h3>Приложение для поиска историй</h3>
+        <div class="app-screens">
+          <img src="П1.jpg" alt="Экран 1" onerror="if(this.src.indexOf('.jpg')!==-1)this.src='П1.png';else if(this.src.indexOf('.png')!==-1)this.src='П1';else this.style.display='none';">
+          <img src="П2.jpg" alt="Экран 2" onerror="if(this.src.indexOf('.jpg')!==-1)this.src='П2.png';else if(this.src.indexOf('.png')!==-1)this.src='П2';else this.style.display='none';">
+          <img src="П3.jpg" alt="Экран 3" onerror="if(this.src.indexOf('.jpg')!==-1)this.src='П3.png';else if(this.src.indexOf('.png')!==-1)this.src='П3';else this.style.display='none';">
+          <img src="П4.jpg" alt="Экран 4" onerror="if(this.src.indexOf('.jpg')!==-1)this.src='П4.png';else if(this.src.indexOf('.png')!==-1)this.src='П4';else this.style.display='none';">
+          <img src="П5.jpg" alt="Экран 5" onerror="if(this.src.indexOf('.jpg')!==-1)this.src='П5.png';else if(this.src.indexOf('.png')!==-1)this.src='П5';else this.style.display='none';">
+        </div>
+        <p>Дизайн мобильного приложения: экраны ленты, профиля и поиска. Работа с навигацией и карточками историй.</p>
+      </div>
+
+      <div class="project-card">
+        <span class="tag">Полиграфия</span>
+        <h3>Рекламное видео и афиши</h3>
+        <p>Серия постеров и афиш для мероприятий. Работа с крупной типографикой и контрастными цветами.</p>
+      </div>
+
+      <div class="project-card">
+        <span class="tag">Фотография</span>
+        <h3>Съёмка на плёнку</h3>
+        <p>Авторская серия аналоговых фотографий. Игра света и тени, портретные и постановочные кадры.</p>
+      </div>
+
+      <div class="project-card">
+        <span class="tag">Иллюстрация</span>
+        <h3>Эскизы рисунков и артбуков</h3>
+        <p>Серия иллюстраций и эскизов для артбуков. Работа с цветом, формой и композицией.</p>
+      </div>
+
+      <div class="project-card">
+        <span class="tag">Декор</span>
+        <h3>Адаптация героев мультфильмов</h3>
+        <p>Роспись предметов интерьера и декора по мотивам персонажей. Работа с керамикой и текстилем.</p>
+      </div>
+
     </div>
   </section>
 </div>
